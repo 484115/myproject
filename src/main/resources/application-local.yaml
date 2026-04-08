@@ -1,0 +1,12 @@
+my:
+  db:
+    port: 3306
+    user: root
+    pw: 123456
+    host: localhost
+  mq:
+    host: 192.168.23.128
+    port: 5672
+    virtual-host: /hmall
+    user: hmall
+    pw: 123

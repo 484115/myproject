@@ -1,0 +1,12 @@
+my:
+  db:
+    port: 3306
+    user: root
+    pw: caoshubin1
+    host: mysql
+  mq:
+    host: rabbitmq
+    port: 5672
+    user: admin
+    pw: admin123
+    virtual-host: /
