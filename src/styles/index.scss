@@ -1,0 +1,94 @@
+@import './variables.scss';
+@import './mixin.scss';
+@import './transition.scss';
+@import './element-ui.scss';
+@import './sidebar.scss';
+
+body {
+  height: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  cursor: url('../assets/cursors/11cursor.png'), auto !important;
+}
+/* 当鼠标悬停在可以点击的元素上时（比如按钮、链接），换成另一个图标 */
+/* 当鼠标悬停在可以点击的元素上时，换成二次元小手图标 */
+a, 
+button, 
+input, 
+select,
+/* ================= Element UI 组件库的可点击项 ================= */
+.el-button,
+.el-menu-item,
+.el-submenu__title,
+.el-dropdown-item,
+.el-select-dropdown__item,
+.el-radio,
+.el-checkbox,
+.el-switch,
+.el-dialog__headerbtn,
+.el-message-box__btns .el-button,
+.el-tabs__item,
+/* ================= 我们自己写的带点击事件的 div 容器 ================= */
+.header-logo,
+.theme-toggle,
+.avatar-wrapper,
+.tool-item,
+.collection-box,
+.learn-tag,
+.link-pill,
+.read-more {
+  cursor: url('../assets/cursors/11pointer.png'), pointer !important;
+}
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  // cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+div:focus {
+  outline: none;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+  }
+}
+
+// main-container global css
+.app-container {
+  padding: 20px;
+}

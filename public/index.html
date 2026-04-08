@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title><%= webpackConfig.name %></title>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but <%= webpackConfig.name %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+     <script>
+  (function() {
+    // 1. 创建并全屏覆盖 Canvas
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // 核心样式：固定定位、置于顶层、忽略所有鼠标事件（防止挡住下方按钮点击）
+    canvas.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:999999;';
+    document.body.appendChild(canvas);
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    // 监听窗口大小改变
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    // 2. 粒子系统
+    const particles = [];
+    
+    // 监听鼠标移动，不断生成新粒子
+    window.addEventListener('mousemove', (e) => {
+      // 每次移动生成 2 个粒子，增加拖尾密度
+      for(let i = 0; i < 2; i++) {
+        particles.push({
+          x: e.clientX,
+          y: e.clientY,
+          size: Math.random() * 4 + 2, // 粒子大小 2~6px
+          life: 1,                     // 初始生命值
+          speedX: Math.random() * 2 - 1, // 随机水平扩散速度
+          speedY: Math.random() * 2 - 1  // 随机垂直扩散速度
+        });
+      }
+    });
+
+    // 3. 动画循环
+    function animate() {
+      // 清空上一帧
+      ctx.clearRect(0, 0, width, height);
+      
+      // 倒序遍历（方便在循环中删除元素）
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        
+        // 绘制粒子 (这里使用了你登录页的青色主题色 #48c7c7)
+        ctx.fillStyle = 'rgba(72, 199, 199, ' + p.life + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // 更新粒子状态
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.life -= 0.03; // 生命周期衰减速度 (数值越大消失越快)
+        p.size *= 0.95; // 粒子逐渐变小
+        
+        // 如果生命值耗尽，则从数组中移除
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+      
+      // 请求下一帧动画
+      requestAnimationFrame(animate);
+    }
+    
+    // 启动动画
+    animate();
+  })();
+</script>
+  </body>
+</html>
